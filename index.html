@@ -94,14 +94,6 @@ section{position:relative;z-index:10;min-height:100svh;display:flex;align-items:
 .countdown-title{font-family:'Dancing Script',cursive;font-size:clamp(1.1rem,4.5vw,1.9rem);color:var(--pink);text-shadow:0 0 15px var(--gp);margin-bottom:.8rem}
 #countdown-display{font-family:'Playfair Display',serif;font-size:clamp(.95rem,4vw,1.8rem);color:var(--gold);text-shadow:0 0 12px var(--gg);line-height:1.7}
 
-/* LETTER */
-#letter{flex-direction:column;align-items:center;gap:2rem}
-.letter-card{max-width:620px;width:100%}
-.letter-header{font-family:'Dancing Script',cursive;font-size:clamp(1.5rem,5.5vw,3rem);color:var(--pink);text-shadow:0 0 20px var(--gp);margin-bottom:1.2rem;text-align:center}
-.letter-body{font-size:clamp(.92rem,2.8vw,1.2rem);font-style:italic;line-height:1.9;color:rgba(255,255,255,.85);text-align:center}
-.letter-body p{margin-bottom:1rem}
-.letter-signature{font-family:'Dancing Script',cursive;font-size:1.5rem;color:var(--gold);text-align:right;margin-top:1rem;text-shadow:0 0 12px var(--gg)}
-
 /* REASONS */
 #reasons{flex-direction:column;gap:2.5rem}
 .reasons-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:1.1rem;max-width:840px;width:100%}
@@ -187,6 +179,83 @@ section{position:relative;z-index:10;min-height:100svh;display:flex;align-items:
 /* SCROLL REVEAL */
 .reveal{opacity:0;transform:translateY(45px);transition:opacity .9s ease,transform .9s ease}
 .reveal.visible{opacity:1;transform:translateY(0)}
+
+/* ==========================================================================
+   NEW UPGRADES & ENHANCEMENTS (Integrated into existing UI)
+   ========================================================================== */
+
+/* 3D FLOWER ENGINE */
+#css-flower-engine { position: fixed; inset: 0; pointer-events: none; z-index: 1; perspective: 1000px; overflow: hidden; }
+.css-flower { position: absolute; top: -10%; user-select: none; animation: cssFall linear infinite; filter: drop-shadow(0 0 10px rgba(255,100,150,0.5)); }
+@keyframes cssFall {
+  0% { transform: translateY(0) rotate3d(1, 1, 0, 0deg) rotateZ(0deg); opacity: 0; }
+  10% { opacity: 1; }
+  85% { opacity: 1; }
+  100% { transform: translateY(110vh) rotate3d(1, 1, 0.5, 360deg) rotateZ(180deg); opacity: 0; }
+}
+
+/* MUSIC & VOICE PLAYER */
+.player-wrapper { display: flex; flex-direction: column; align-items: center; gap: 1rem; width: 100%; max-width: 450px; margin: 0 auto; }
+.album-art { width: 100px; height: 100px; border-radius: 50%; border: 3px solid var(--pink); box-shadow: 0 0 20px var(--gp); display: flex; align-items: center; justify-content: center; overflow: hidden; position: relative; }
+.album-art.playing { animation: spin 6s linear infinite; }
+.visualizer { display: flex; gap: 4px; align-items: flex-end; height: 40px; }
+.bar { width: 6px; background: var(--pink); border-radius: 3px; height: 5px; transition: height 0.1s ease; }
+.song-title { font-family: 'Playfair Display', serif; font-size: 1.1rem; color: var(--cream); text-align: center; }
+.controls { display: flex; align-items: center; gap: 1.5rem; justify-content: center; width: 100%; }
+.ctrl-btn { background: rgba(255,255,255,0.1); border: 1px solid var(--pink); width: 40px; height: 40px; border-radius: 50%; display: flex; align-items: center; justify-content: center; cursor: pointer; color: var(--cream); transition: transform 0.2s, background 0.2s; backdrop-filter: blur(5px); }
+.ctrl-btn:active { transform: scale(0.9); }
+.play-btn { width: 55px; height: 55px; font-size: 1.5rem; background: rgba(255,46,120,0.2); box-shadow: 0 0 15px var(--gp); }
+.progress-container { width: 100%; display: flex; align-items: center; gap: 10px; font-size: 0.8rem; color: rgba(255,255,255,0.7); font-family: monospace; }
+.progress-bar { flex: 1; height: 4px; background: rgba(255,255,255,0.2); border-radius: 2px; cursor: pointer; position: relative; }
+.progress-fill { height: 100%; background: var(--pink); width: 0%; box-shadow: 0 0 10px var(--pink); }
+.file-upload { font-family: 'Cinzel', serif; font-size: 0.7rem; padding: 0.6rem 1.2rem; border: 1px solid var(--gold); border-radius: 20px; background: rgba(255,215,0,0.1); cursor: pointer; color: var(--gold); text-align: center; margin-top: 0.5rem; transition: background 0.3s; }
+.file-upload:hover { background: rgba(255,215,0,0.2); }
+input[type="file"] { display: none; }
+
+/* PHOTO GALLERY */
+#gallery { flex-direction: column; gap: 2rem; }
+.masonry-grid { column-count: 2; column-gap: 15px; width: 100%; max-width: 900px; margin: 0 auto; padding: 10px 0; }
+@media (min-width: 768px) { .masonry-grid { column-count: 3; } }
+.gallery-item { break-inside: avoid; margin-bottom: 15px; position: relative; border-radius: 12px; overflow: hidden; box-shadow: 0 5px 15px rgba(0,0,0,0.5); cursor: pointer; border: 1px solid rgba(255,110,180,0.2); }
+.gallery-item img { width: 100%; display: block; border-radius: 12px; transition: transform 0.5s; }
+.gallery-item:hover img { transform: scale(1.05); }
+.delete-btn { position: absolute; top: 8px; right: 8px; background: rgba(0,0,0,0.6); border: 1px solid var(--pink); border-radius: 50%; width: 25px; height: 25px; font-size: 12px; color: var(--pink); cursor: pointer; opacity: 0; transition: opacity 0.2s; display:flex; align-items:center; justify-content:center;}
+.gallery-item:hover .delete-btn { opacity: 1; }
+#img-modal { display: none; position: fixed; inset: 0; background: rgba(5,0,2,0.95); z-index: 100000; align-items: center; justify-content: center; flex-direction: column; backdrop-filter: blur(10px); }
+#img-modal.show { display: flex; animation: fadeInUp 0.3s; }
+#full-img { max-width: 90vw; max-height: 80vh; border-radius: 15px; border: 2px solid var(--pink); box-shadow: 0 0 30px var(--gp); }
+.close-modal { position: absolute; top: 20px; right: 20px; font-size: 2rem; color: var(--pink); cursor: pointer; background: none; border: none; }
+
+/* INTERACTIVE LOVE LETTER ENVELOPE */
+#letter { flex-direction: column; align-items: center; gap: 2rem; perspective: 1000px; }
+.envelope-wrapper { position: relative; width: 320px; height: 220px; cursor: pointer; margin-top: 40px; margin-bottom: 20px; }
+.envelope { position: absolute; inset: 0; background: #8a103d; border-radius: 5px; box-shadow: 0 10px 30px rgba(0,0,0,0.5); transform-style: preserve-3d; transition: transform 0.5s; border: 1px solid rgba(255,110,180,0.3); }
+.envelope-flap { position: absolute; top: 0; left: 0; width: 100%; height: 60%; background: #ad144d; clip-path: polygon(0 0, 100% 0, 50% 100%); transform-origin: top; transition: transform 0.8s ease-in-out, z-index 0s 0.4s; z-index: 5; border-bottom: 1px solid rgba(255,255,255,0.1); }
+.envelope-front { position: absolute; bottom: 0; left: 0; width: 100%; height: 100%; background: #8a103d; clip-path: polygon(0 100%, 100% 100%, 100% 40%, 50% 70%, 0 40%); z-index: 4; }
+.envelope-paper { position: absolute; bottom: 10px; left: 5%; width: 90%; height: 95%; background: var(--cream); border-radius: 5px; box-shadow: 0 0 15px rgba(0,0,0,0.5); transition: transform 0.8s cubic-bezier(0.4, 0, 0.2, 1); z-index: 3; padding: 25px 20px; text-align: center; overflow: hidden; border: 1px solid #ffb6c1; }
+.envelope-paper p { font-family: 'Dancing Script', cursive; font-size: 1.15rem; color: #4a001a; line-height: 1.6; margin-top: 15px; }
+.envelope-seal { position: absolute; top: 55%; left: 50%; transform: translate(-50%, -50%); width: 45px; height: 45px; background: var(--gold); border-radius: 50%; z-index: 6; display: flex; align-items: center; justify-content: center; color: #000; font-size: 1.5rem; box-shadow: 0 2px 10px rgba(0,0,0,0.5); transition: opacity 0.3s; border: 2px solid #fff; }
+.envelope-wrapper.open .envelope-flap { transform: rotateX(180deg); z-index: 2; transition: transform 0.8s ease-in-out, z-index 0s 0.4s; }
+.envelope-wrapper.open .envelope-paper { transform: translateY(-160px); z-index: 6; }
+.envelope-wrapper.open .envelope-seal { opacity: 0; pointer-events: none; }
+.instruction-text { font-family: 'Cinzel', serif; font-size: 0.8rem; letter-spacing: 2px; color: var(--pink); animation: pulse 2s infinite; margin-top:10px; }
+@keyframes pulse { 0%,100%{opacity:1;} 50%{opacity:0.5;} }
+
+/* PROMISE RING */
+#promise-ring { flex-direction: column; text-align: center; gap: 3rem; perspective: 1200px; }
+.ring-scene { width: 200px; height: 200px; margin: 0 auto; position: relative; transform-style: preserve-3d; animation: floatRing 4s ease-in-out infinite; }
+.ring-wrapper { width: 100%; height: 100%; position: absolute; transform-style: preserve-3d; animation: spinRing 10s linear infinite; }
+.ring-band { position: absolute; inset: 20px; border-radius: 50%; border: 16px solid var(--gold); border-top-color: #ffe55c; border-bottom-color: #b39700; box-shadow: 0 0 30px var(--gg), inset 0 0 20px var(--gg); transform-style: preserve-3d; }
+.ring-diamond { position: absolute; top: -15px; left: 50%; transform: translateX(-50%) rotateX(90deg); width: 35px; height: 35px; background: radial-gradient(circle, #fff, #e0f7fa); clip-path: polygon(50% 0%, 100% 25%, 50% 100%, 0% 25%); box-shadow: 0 0 20px #fff, 0 0 40px #aef; }
+.ring-text { font-family: 'Playfair Display', serif; font-size: clamp(1.4rem, 5vw, 2.2rem); font-style: italic; color: var(--cream); line-height: 1.6; text-shadow: 0 0 10px var(--gp); }
+@keyframes spinRing { to { transform: rotateY(360deg) rotateX(15deg) rotateZ(10deg); } }
+@keyframes floatRing { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-20px); } }
+
+/* BIRTHDAY SURPRISE MODAL */
+#birthday-modal { display: none; position: fixed; inset: 0; background: rgba(5,0,2,0.98); z-index: 200000; align-items: center; justify-content: center; flex-direction: column; text-align: center; backdrop-filter: blur(10px); }
+#birthday-modal.show { display: flex; animation: fadeInUp 1s; }
+.bday-text { font-family: 'Dancing Script', cursive; font-size: clamp(3rem, 10vw, 6rem); color: var(--pink); text-shadow: 0 0 30px var(--gp), 0 0 60px var(--rose); margin-bottom: 20px; animation: hb 1.5s infinite; }
+.confetti { position: absolute; width: 10px; height: 10px; background: var(--pink); animation: cssFall linear infinite; }
 </style>
 </head>
 <body>
@@ -196,10 +265,11 @@ section{position:relative;z-index:10;min-height:100svh;display:flex;align-items:
 <button class="fab" id="music-btn">🎵</button>
 <button class="fab" id="petal-btn">🌸</button>
 
-<!-- INTRO -->
+<div id="css-flower-engine"></div>
+
 <div id="intro">
   <canvas id="intro-canvas"></canvas>
-  <div class="intro-text" id="intro-msg1"><h1>Hi Sweetheart ❤️❤️<br>Ready to get started!!</h1></div>
+  <div class="intro-text" id="intro-msg1"><h1 id="typing-text"></h1></div>
   <div class="intro-text" id="intro-msg2" style="display:none"><h2>Welcome to our little universe ✨</h2></div>
 </div>
 
@@ -209,14 +279,16 @@ section{position:relative;z-index:10;min-height:100svh;display:flex;align-items:
   <a href="#hero">Home</a>
   <a href="#bouquet">Bouquet</a>
   <a href="#names">Names</a>
+  <a href="#music">Music</a>
   <a href="#anniversary">Us</a>
+  <a href="#gallery">Gallery</a>
   <a href="#letter">Letter</a>
+  <a href="#voice">Voice</a>
+  <a href="#promise-ring">Promise</a>
   <a href="#reasons">Why You</a>
   <a href="#timeline">Story</a>
-  <a href="#ending">Forever</a>
 </nav>
 
-<!-- HERO -->
 <section id="hero">
   <span class="hero-tagline">— A magical universe made only for you —</span>
   <h1 class="hero-title">Our Love Story</h1>
@@ -226,7 +298,6 @@ section{position:relative;z-index:10;min-height:100svh;display:flex;align-items:
 
 <div class="section-divider"></div>
 
-<!-- BOUQUET -->
 <section id="bouquet">
   <p class="section-label reveal">Just For You 🌹</p>
 
@@ -285,7 +356,6 @@ section{position:relative;z-index:10;min-height:100svh;display:flex;align-items:
         </filter>
       </defs>
 
-      <!-- STEMS -->
       <g stroke="url(#stemG)" stroke-width="3.2" stroke-linecap="round" fill="none">
         <path d="M170 408 Q168 335 170 282"/>
         <path d="M170 408 Q145 365 128 302"/>
@@ -298,7 +368,6 @@ section{position:relative;z-index:10;min-height:100svh;display:flex;align-items:
         <path d="M170 408 Q228 352 248 280"/>
       </g>
 
-      <!-- LEAVES -->
       <g fill="url(#leafG)" opacity=".88">
         <ellipse cx="138" cy="352" rx="14" ry="6.5" transform="rotate(-46 138 352)"/>
         <ellipse cx="202" cy="348" rx="14" ry="6.5" transform="rotate(46 202 348)"/>
@@ -308,7 +377,6 @@ section{position:relative;z-index:10;min-height:100svh;display:flex;align-items:
         <ellipse cx="186" cy="320" rx="10" ry="5" transform="rotate(28 186 320)"/>
       </g>
 
-      <!-- BABY'S BREATH clusters -->
       <g fill="url(#rBaby)" filter="url(#sglow)" opacity=".88">
         <circle cx="88" cy="278" r="6"/><circle cx="80" cy="270" r="4.5"/><circle cx="96" cy="272" r="5"/>
         <circle cx="84" cy="260" r="4"/><circle cx="92" cy="264" r="3.5"/><circle cx="76" cy="277" r="3.5"/>
@@ -316,7 +384,6 @@ section{position:relative;z-index:10;min-height:100svh;display:flex;align-items:
         <circle cx="252" cy="254" r="4"/><circle cx="260" cy="272" r="3.5"/><circle cx="242" cy="277" r="3.5"/>
       </g>
 
-      <!-- BACK LEFT — lavender -->
       <g transform="translate(116,270)" filter="url(#sglow)">
         <ellipse cx="0" cy="8" rx="22" ry="30" fill="url(#rLav)" opacity=".83"/>
         <ellipse cx="-12" cy="0" rx="16" ry="23" fill="url(#rLav)" opacity=".73" transform="rotate(-30)"/>
@@ -324,7 +391,6 @@ section{position:relative;z-index:10;min-height:100svh;display:flex;align-items:
         <ellipse cx="0" cy="-5" rx="13" ry="19" fill="url(#rLav)" opacity=".83"/>
         <ellipse cx="0" cy="2" rx="7" ry="10" fill="#4a0080"/>
       </g>
-      <!-- BACK RIGHT — deep pink -->
       <g transform="translate(220,266)" filter="url(#sglow)">
         <ellipse cx="0" cy="8" rx="22" ry="30" fill="url(#rDeep)" opacity=".83"/>
         <ellipse cx="-12" cy="0" rx="16" ry="23" fill="url(#rDeep)" opacity=".73" transform="rotate(-30)"/>
@@ -333,7 +399,6 @@ section{position:relative;z-index:10;min-height:100svh;display:flex;align-items:
         <ellipse cx="0" cy="2" rx="7" ry="10" fill="#880e4f"/>
       </g>
 
-      <!-- MID LEFT — white rose -->
       <g transform="translate(98,280)" filter="url(#sglow)">
         <ellipse cx="0" cy="10" rx="28" ry="37" fill="url(#rWht)" opacity=".9"/>
         <ellipse cx="-16" cy="2" rx="20" ry="28" fill="url(#rWht)" opacity=".8" transform="rotate(-36)"/>
@@ -344,7 +409,6 @@ section{position:relative;z-index:10;min-height:100svh;display:flex;align-items:
         <ellipse cx="0" cy="3" rx="9" ry="12" fill="#fce4ec"/>
         <ellipse cx="0" cy="5" rx="5" ry="7" fill="#f8bbd0"/>
       </g>
-      <!-- MID RIGHT — pink -->
       <g transform="translate(235,274)" filter="url(#sglow)">
         <ellipse cx="0" cy="10" rx="28" ry="37" fill="url(#rPink)" opacity=".9"/>
         <ellipse cx="-16" cy="2" rx="20" ry="28" fill="url(#rPink)" opacity=".8" transform="rotate(-36)"/>
@@ -356,7 +420,6 @@ section{position:relative;z-index:10;min-height:100svh;display:flex;align-items:
         <ellipse cx="0" cy="5" rx="5.5" ry="8" fill="#c2185b"/>
       </g>
 
-      <!-- FRONT LEFT — red -->
       <g transform="translate(128,260)" filter="url(#glow)">
         <ellipse cx="0" cy="12" rx="34" ry="43" fill="url(#rRed)" opacity=".9"/>
         <ellipse cx="-20" cy="2" rx="24" ry="33" fill="url(#rRed)" opacity=".8" transform="rotate(-40)"/>
@@ -367,7 +430,6 @@ section{position:relative;z-index:10;min-height:100svh;display:flex;align-items:
         <ellipse cx="0" cy="3" rx="11" ry="16" fill="#b71c1c"/>
         <ellipse cx="0" cy="5" rx="5.5" ry="8" fill="#7f0000"/>
       </g>
-      <!-- FRONT RIGHT — pink -->
       <g transform="translate(208,254)" filter="url(#glow)">
         <ellipse cx="0" cy="12" rx="34" ry="43" fill="url(#rPink)" opacity=".9"/>
         <ellipse cx="-20" cy="2" rx="24" ry="33" fill="url(#rPink)" opacity=".8" transform="rotate(-40)"/>
@@ -379,7 +441,6 @@ section{position:relative;z-index:10;min-height:100svh;display:flex;align-items:
         <ellipse cx="0" cy="5" rx="5.5" ry="8" fill="#880e4f"/>
       </g>
 
-      <!-- CENTER HERO ROSE — large red -->
       <g transform="translate(170,236)" filter="url(#glow)">
         <ellipse cx="0" cy="15" rx="41" ry="52" fill="url(#rRed)" opacity=".88"/>
         <ellipse cx="-26" cy="5" rx="29" ry="39" fill="url(#rRed)" opacity=".78" transform="rotate(-45)"/>
@@ -395,17 +456,14 @@ section{position:relative;z-index:10;min-height:100svh;display:flex;align-items:
         <circle cx="0" cy="4" r="2" fill="#fff" opacity=".8"/>
       </g>
 
-      <!-- RIBBON / WRAP -->
       <path d="M98 398 Q120 374 170 368 Q220 374 242 398 L252 428 H88 Z" fill="rgba(255,182,213,.32)" stroke="rgba(255,110,180,.45)" stroke-width="1"/>
       <path d="M98 398 Q82 374 88 348 Q113 364 133 378 Q118 386 98 398Z" fill="rgba(255,105,180,.25)" stroke="rgba(255,110,180,.35)" stroke-width=".8"/>
       <path d="M242 398 Q258 374 252 348 Q227 364 207 378 Q222 386 242 398Z" fill="rgba(255,105,180,.25)" stroke="rgba(255,110,180,.35)" stroke-width=".8"/>
-      <!-- Bow -->
       <path d="M153 378 Q138 364 146 354 Q157 357 163 370Z" fill="url(#ribG)" opacity=".9"/>
       <path d="M187 378 Q202 364 194 354 Q183 357 177 370Z" fill="url(#ribG)" opacity=".9"/>
       <circle cx="170" cy="374" r="7" fill="url(#ribG)"/>
       <circle cx="170" cy="374" r="3" fill="#fff" opacity=".55"/>
 
-      <!-- SPARKLE STARS -->
       <g fill="#ffd700" opacity=".8">
         <polygon points="0,-8 2,-3 7,-3 3,0 5,6 0,3 -5,6 -3,0 -7,-3 -2,-3" transform="translate(52,200) scale(.9)"/>
         <polygon points="0,-8 2,-3 7,-3 3,0 5,6 0,3 -5,6 -3,0 -7,-3 -2,-3" transform="translate(292,192) scale(.7)"/>
@@ -435,13 +493,12 @@ section{position:relative;z-index:10;min-height:100svh;display:flex;align-items:
 
 <div class="section-divider"></div>
 
-<!-- LOVE NAMES -->
 <section id="names">
   <p class="section-label reveal">You Are My...</p>
   <div class="names-display reveal">
     <div class="nfr"></div>
     <div class="nfr" style="width:310px;height:310px;animation:spinReverse 28s linear infinite;border-color:rgba(255,215,0,.15)"></div>
-    <div id="love-name">mi amor</div>
+    <div id="love-name">আমার Suhi ❤️</div>
   </div>
   <p class="reveal" style="font-style:italic;color:rgba(255,255,255,.42);font-size:.86rem;margin-top:1rem">
     — changing every moment, just like my love for you —
@@ -450,45 +507,146 @@ section{position:relative;z-index:10;min-height:100svh;display:flex;align-items:
 
 <div class="section-divider"></div>
 
-<!-- ANNIVERSARY -->
-<section id="anniversary">
-  <h2 class="anniv-heading reveal">Our Beautiful Journey</h2>
-  <div class="stats-grid reveal">
-    <div class="glass-card stat-box"><div class="stat-num" id="stat-years">0</div><div class="stat-label">Years Together</div></div>
-    <div class="glass-card stat-box"><div class="stat-num" id="stat-months">0</div><div class="stat-label">Months Together</div></div>
-    <div class="glass-card stat-box"><div class="stat-num" id="stat-days">0</div><div class="stat-label">Days Together</div></div>
-    <div class="glass-card stat-box"><div class="stat-num" id="stat-hours">0</div><div class="stat-label">Hours Together</div></div>
+<section id="music">
+  <div style="width:100%; display:flex; flex-direction:column; gap:2rem;">
+    <h2 class="anniv-heading reveal">Our Soundtrack 🎵</h2>
+    <div class="glass-card player-wrapper reveal">
+      <div class="album-art" id="album-art">
+        <div class="visualizer" id="visualizer">
+          <div class="bar"></div><div class="bar"></div><div class="bar"></div><div class="bar"></div><div class="bar"></div>
+        </div>
+      </div>
+      <div class="song-title" id="song-title">Select a song for us...</div>
+      
+      <div class="progress-container">
+        <span id="curr-time">0:00</span>
+        <div class="progress-bar" id="progress-bar"><div class="progress-fill" id="progress-fill"></div></div>
+        <span id="duration">0:00</span>
+      </div>
+
+      <div class="controls">
+        <button class="ctrl-btn" id="prev-btn">⏮</button>
+        <button class="ctrl-btn play-btn" id="play-btn">▶</button>
+        <button class="ctrl-btn" id="next-btn">⏭</button>
+      </div>
+      
+      <label class="file-upload">
+        Upload MP3 From Device
+        <input type="file" id="audio-upload" accept="audio/*">
+      </label>
+      <audio id="main-audio"></audio>
+    </div>
   </div>
-  <div class="glass-card countdown-card reveal">
-    <p class="countdown-title">💝 Next Monthly Anniversary</p>
+</section>
+
+<div class="section-divider"></div>
+
+<section id="anniversary">
+  <h2 class="anniv-heading reveal" id="anniv-main-title">Happy Anniversary 💕</h2>
+  
+  <div class="glass-card countdown-card reveal" style="border-color:var(--gold); box-shadow: 0 0 30px var(--gg); margin-bottom: 1.5rem;">
+    <p style="font-size: clamp(1rem, 3.5vw, 1.2rem); font-style: italic; color: var(--cream); line-height: 1.8;">
+      "My commitment to you grows stronger every single day. Every month with you is another beautiful chapter in our forever story."
+    </p>
+  </div>
+
+  <div class="stats-grid reveal" style="grid-template-columns: repeat(3, 1fr); max-width: 800px; gap:0.8rem;">
+    <div class="glass-card stat-box" style="padding: 1rem 0.5rem;"><div class="stat-num" id="stat-years">0</div><div class="stat-label">Years</div></div>
+    <div class="glass-card stat-box" style="padding: 1rem 0.5rem;"><div class="stat-num" id="stat-months">0</div><div class="stat-label">Months</div></div>
+    <div class="glass-card stat-box" style="padding: 1rem 0.5rem;"><div class="stat-num" id="stat-days">0</div><div class="stat-label">Days</div></div>
+    <div class="glass-card stat-box" style="padding: 1rem 0.5rem;"><div class="stat-num" id="stat-hours">0</div><div class="stat-label">Hours</div></div>
+    <div class="glass-card stat-box" style="padding: 1rem 0.5rem;"><div class="stat-num" id="stat-minutes">0</div><div class="stat-label">Minutes</div></div>
+    <div class="glass-card stat-box" style="padding: 1rem 0.5rem;"><div class="stat-num" id="stat-seconds">0</div><div class="stat-label">Seconds</div></div>
+  </div>
+  <div class="glass-card countdown-card reveal" style="margin-top: 1.5rem;">
+    <p class="countdown-title">💝 Countdown to Next Monthly Anniversary</p>
     <div id="countdown-display">Calculating...</div>
   </div>
 </section>
 
 <div class="section-divider"></div>
 
-<!-- LOVE LETTER -->
+<section id="gallery">
+  <div style="width:100%; display:flex; flex-direction:column; gap:2rem;">
+    <h2 class="anniv-heading reveal">Our Memories 📸</h2>
+    <label class="file-upload reveal" style="align-self:center;">
+      Add Photos
+      <input type="file" id="gallery-upload" multiple accept="image/*">
+    </label>
+    <div class="masonry-grid reveal" id="masonry-grid"></div>
+  </div>
+</section>
+
+<div id="img-modal">
+  <button class="close-modal" id="close-modal">✖</button>
+  <img id="full-img" src="" alt="Fullscreen Memory">
+</div>
+
+<div class="section-divider"></div>
+
 <section id="letter">
-  <div class="glass-card letter-card reveal">
-    <div class="letter-header">My Dearest Love,</div>
-    <div class="letter-body">
-      <p>From the moment you walked into my life, everything changed. The world became softer, warmer, more beautiful — simply because you were in it.</p>
-      <p>Every morning I wake up grateful that the universe conspired to bring us together. Your smile is my sunrise, your laugh is my favourite melody, your presence is my home.</p>
-      <p>I love every little thing about you — every tiny imperfection that makes you perfectly, wonderfully you. You turn ordinary moments into something extraordinary just by being there.</p>
-      <p>You are not just my love. You are my calm when the world is chaos, my light when everything feels dark, my reason to be better every single day.</p>
-      <p>This little universe I built? It's only for you — because you deserve a world made entirely of flowers, stars, and all the magic in between. 🌹</p>
+  <h2 class="anniv-heading reveal">For You 💌</h2>
+  <div class="envelope-wrapper reveal" id="envelope">
+    <div class="envelope">
+      <div class="envelope-flap"></div>
+      <div class="envelope-paper">
+        <p>
+          My Dearest Suhi,<br><br>
+          From the moment you walked into my life, everything changed. The world became softer, warmer, more beautiful — simply because you were in it.<br><br>
+          You are my calm when the world is chaos.<br><br>
+          Forever yours. 💕
+        </p>
+      </div>
+      <div class="envelope-front"></div>
+      <div class="envelope-seal">♡</div>
     </div>
-    <div class="letter-signature">Forever yours, with all my heart 💕</div>
+  </div>
+  <p class="instruction-text reveal">Tap to open sealed letter</p>
+</section>
+
+<div class="section-divider"></div>
+
+<section id="voice">
+  <div style="width:100%; display:flex; flex-direction:column; gap:2rem;">
+    <h2 class="anniv-heading reveal">Hear My Heart 🎙️</h2>
+    <div class="glass-card player-wrapper reveal" style="border-color:var(--purple); box-shadow: 0 0 20px var(--gv);">
+      <div class="song-title" style="color:var(--lavender);">A special message from my heart to yours ❤️</div>
+      <div class="visualizer" id="voice-vis" style="height:30px; margin: 10px 0;">
+        <div class="bar" style="background:var(--lavender);"></div><div class="bar" style="background:var(--lavender);"></div><div class="bar" style="background:var(--lavender);"></div><div class="bar" style="background:var(--lavender);"></div><div class="bar" style="background:var(--lavender);"></div>
+      </div>
+      <div class="controls">
+        <button class="ctrl-btn play-btn" id="voice-play-btn" style="width:50px; height:50px; background:rgba(155,93,229,0.2); box-shadow:0 0 15px var(--gv); border-color:var(--purple);">▶</button>
+      </div>
+      <label class="file-upload" style="border-color:var(--purple); color:var(--lavender); background:rgba(155,93,229,0.1);">
+        Upload Voice Note
+        <input type="file" id="voice-upload" accept="audio/*">
+      </label>
+      <audio id="voice-audio"></audio>
+    </div>
   </div>
 </section>
 
 <div class="section-divider"></div>
 
-<!-- REASONS -->
+<section id="promise-ring">
+  <h2 class="anniv-heading reveal">Our Promise 💍</h2>
+  <div class="ring-scene reveal">
+    <div class="ring-wrapper">
+      <div class="ring-band"></div>
+      <div class="ring-diamond"></div>
+    </div>
+  </div>
+  <p class="ring-text reveal">
+    "My Promise:<br>
+    To choose you,<br>every day,<br>in every lifetime."
+  </p>
+</section>
+
+<div class="section-divider"></div>
+
 <section id="reasons">
   <h2 class="anniv-heading reveal">Why I Love You</h2>
 
-  <!-- PERSONALITY — featured first, full-width -->
   <div class="glass-card personality-feature reveal">
     <p class="personality-label">✦ Above Everything Else ✦</p>
     <span class="reason-icon">🌟</span>
@@ -514,7 +672,6 @@ section{position:relative;z-index:10;min-height:100svh;display:flex;align-items:
 
 <div class="section-divider"></div>
 
-<!-- TIMELINE -->
 <section id="timeline">
   <h2 class="anniv-heading reveal">Our Story So Far</h2>
   <div class="timeline-track">
@@ -569,7 +726,6 @@ section{position:relative;z-index:10;min-height:100svh;display:flex;align-items:
 
 <div class="section-divider"></div>
 
-<!-- SURPRISE -->
 <section id="surprise">
   <h2 class="anniv-heading reveal">A Little Surprise 🎁</h2>
   <button id="surprise-btn" class="reveal">Tap to open your surprise 🌸</button>
@@ -590,7 +746,6 @@ section{position:relative;z-index:10;min-height:100svh;display:flex;align-items:
 
 <div class="section-divider"></div>
 
-<!-- ENDING -->
 <section id="ending">
   <p class="ending-text reveal">"You are my universe, my peace, my happiness, my everything ❤️"</p>
   <p class="ending-sub reveal">Forever yours...</p>
@@ -600,18 +755,52 @@ section{position:relative;z-index:10;min-height:100svh;display:flex;align-items:
   </p>
 </section>
 
+<div id="birthday-modal">
+  <div class="bday-text">Happy Birthday<br>My Love 🎂❤️</div>
+  <div class="heart-final">🎉</div>
+  <p style="margin-top:20px; color:var(--cream); font-size:1.2rem; font-style:italic;">May your day be as beautiful as your soul.</p>
+  <button class="file-upload" onclick="document.getElementById('birthday-modal').classList.remove('show')" style="margin-top:30px; font-size:1.2rem; padding: 10px 30px;">Enter Our Universe ✨</button>
+</div>
+
 <script>
-/* INTRO */
+/* INTRO TYPING EFFECT */
 const iCvs=document.getElementById('intro-canvas'),iCtx=iCvs.getContext('2d');
 const msg1=document.getElementById('intro-msg1'),msg2=document.getElementById('intro-msg2'),intro=document.getElementById('intro');
+const typingEl = document.getElementById('typing-text');
 function rzI(){iCvs.width=innerWidth;iCvs.height=innerHeight}rzI();
 window.addEventListener('resize',rzI);
 class IP{constructor(){this.r()}r(){this.x=Math.random()*iCvs.width;this.y=Math.random()*iCvs.height;this.s=Math.random()*3+1;this.vx=(Math.random()-.5)*.7;this.vy=(Math.random()-.5)*.7;this.l=0;this.ml=Math.random()*200+100;this.h=Math.random()*60+300}u(){this.x+=this.vx;this.y+=this.vy;this.l++;if(this.l>this.ml)this.r()}d(){const a=Math.sin((this.l/this.ml)*Math.PI);iCtx.save();iCtx.globalAlpha=a;iCtx.fillStyle=`hsl(${this.h},100%,75%)`;iCtx.shadowColor=`hsl(${this.h},100%,65%)`;iCtx.shadowBlur=14;iCtx.beginPath();iCtx.arc(this.x,this.y,this.s,0,Math.PI*2);iCtx.fill();iCtx.restore()}}
 const ips=Array.from({length:90},()=>new IP());let iRun=true;
 (function ai(){if(!iRun)return;iCtx.fillStyle='rgba(0,0,0,.06)';iCtx.fillRect(0,0,iCvs.width,iCvs.height);ips.forEach(p=>{p.u();p.d()});requestAnimationFrame(ai)})();
-setTimeout(()=>{msg1.style.animation='fadeInUp 1.2s forwards';msg1.style.opacity='1'},700);
-setTimeout(()=>{msg1.style.animation='fadeOut .8s forwards';setTimeout(()=>{msg1.style.display='none';msg2.style.display='block';msg2.style.animation='fadeInUp 1.2s forwards';msg2.style.opacity='1'},800)},5000);
-setTimeout(()=>{iRun=false;intro.style.transition='opacity 1.5s ease';intro.style.opacity='0';setTimeout(()=>{intro.style.display='none';const n=document.getElementById('main-nav');n.style.transition='opacity 1s ease';n.style.opacity='1'},1500)},8000);
+
+// Typing Animation
+const introText = "Hi Sweetheart Suhi,\nready to get started? ❤️";
+let charIndex = 0;
+function typeWriter() {
+  if (charIndex < introText.length) {
+    if(introText.charAt(charIndex) === '\n') {
+      typingEl.innerHTML += '<br>';
+    } else {
+      typingEl.innerHTML += introText.charAt(charIndex);
+    }
+    charIndex++;
+    setTimeout(typeWriter, 90);
+  } else {
+    setTimeout(()=>{
+      msg1.style.transition = 'opacity 0.8s';
+      msg1.style.opacity='0';
+      setTimeout(()=>{
+        msg1.style.display='none';
+        msg2.style.display='block';
+        msg2.style.animation='fadeInUp 1.2s forwards';
+        msg2.style.opacity='1';
+      },800);
+    }, 2000);
+  }
+}
+setTimeout(()=>{msg1.style.opacity='1'; typeWriter();},700);
+
+setTimeout(()=>{iRun=false;intro.style.transition='opacity 1.5s ease';intro.style.opacity='0';setTimeout(()=>{intro.style.display='none';const n=document.getElementById('main-nav');n.style.transition='opacity 1s ease';n.style.opacity='1'},1500)},8500);
 
 /* MAIN BG */
 const cv=document.getElementById('main-canvas'),cx=cv.getContext('2d');
@@ -642,28 +831,50 @@ const glows=[{x:.2,y:.15,c:'rgba(255,45,120,.05)'},{x:.8,y:.38,c:'rgba(155,93,22
 })(0);
 
 /* LOVE NAMES */
-const names=['mi amor','linda estrela ⭐','my breathing 💨','my loveeeee 💕','my universe 🌌','amar jaaan 💖','amar sonaa ✨','amar life 🌹','amar kolija 🫀','amar wifey 💍','amar food 😋🧛','amar suhana 🌸','sudhu amar 🔐'];
+const names=['আমার Suhi ❤️','mi amor','linda estrela ⭐','my breathing 💨','my loveeeee 💕','my universe 🌌','amar jaaan 💖','amar sonaa ✨','amar life 🌹','amar kolija 🫀','amar wifey 💍','amar food 😋🧛','amar suhana 🌸','sudhu amar 🔐'];
 let ni=0;const ne=document.getElementById('love-name');
 function cname(){ne.style.opacity='0';ne.style.transform='scale(.7) translateY(10px)';setTimeout(()=>{ni=(ni+1)%names.length;ne.textContent=names[ni];ne.style.opacity='1';ne.style.transform='scale(1) translateY(0)';sh(innerWidth/2,innerHeight*.4,6)},430)}
 setInterval(cname,4000);
 
-/* ANNIVERSARY — from 17 March 2026 */
+/* ANNIVERSARY UPGRADED */
 const START=new Date('2026-03-17T00:00:00');
 function upd(){
   const now=new Date(),diff=now-START;
-  if(diff<0){['stat-years','stat-months','stat-days','stat-hours'].forEach(id=>document.getElementById(id).textContent='0');document.getElementById('countdown-display').innerHTML='Our journey begins 17 March 2026 💕';return}
-  document.getElementById('stat-years').textContent=Math.floor(diff/(864e5*365.25));
-  document.getElementById('stat-months').textContent=Math.floor(diff/(864e5*30.44));
-  document.getElementById('stat-days').textContent=Math.floor(diff/864e5).toLocaleString();
-  document.getElementById('stat-hours').textContent=Math.floor(diff/36e5).toLocaleString();
+  if(diff<0){
+    ['stat-years','stat-months','stat-days','stat-hours','stat-minutes','stat-seconds'].forEach(id=>document.getElementById(id).textContent='0');
+    document.getElementById('countdown-display').innerHTML='Our journey begins 17 March 2026 💕';
+    document.getElementById('anniv-main-title').textContent = 'Happy 0th Year, 0th Month Anniversary 💕';
+    return;
+  }
+  
+  const sec = Math.floor((diff / 1000) % 60);
+  const min = Math.floor((diff / 1000 / 60) % 60);
+  const hrs = Math.floor((diff / (1000 * 60 * 60)) % 24);
+  const days = Math.floor(diff / (1000 * 60 * 60 * 24));
+  
+  const totalMonths = Math.floor(days / 30.44);
+  const years = Math.floor(totalMonths / 12);
+  const months = totalMonths % 12;
+
+  document.getElementById('stat-years').textContent=years;
+  document.getElementById('stat-months').textContent=months;
+  document.getElementById('stat-days').textContent=days;
+  document.getElementById('stat-hours').textContent=hrs;
+  document.getElementById('stat-minutes').textContent=min;
+  document.getElementById('stat-seconds').textContent=sec;
+
+  document.getElementById('anniv-main-title').textContent = `Happy ${years}th Year, ${months}th Month Anniversary 💕`;
+
   let nx=new Date(now.getFullYear(),now.getMonth(),17);
   if(nx<=now)nx=new Date(now.getFullYear(),now.getMonth()+1,17);
-  const dl=Math.ceil((nx-now)/864e5);
-  const mt=Math.floor((nx-START)/(864e5*30.44));
-  const ord=n=>{const s=['th','st','nd','rd'],v=n%100;return n+(s[(v-20)%10]||s[v]||s[0])};
-  document.getElementById('countdown-display').innerHTML=`<strong style="color:var(--pink);font-size:clamp(1.8rem,8vw,2.6rem)">${dl}</strong> day${dl!==1?'s':''} to go<br><span style="font-size:.82rem;opacity:.7">for our ${ord(mt)} month anniversary 💕</span>`;
+  
+  const dDiff = nx - now;
+  const dDays = Math.floor(dDiff / (1000*60*60*24));
+  const dHrs = Math.floor((dDiff / (1000*60*60)) % 24);
+  
+  document.getElementById('countdown-display').innerHTML=`<strong style="color:var(--pink);font-size:clamp(1.8rem,8vw,2.6rem)">${dDays}d ${dHrs}h</strong><br><span style="font-size:.82rem;opacity:.7">until our next monthly celebration 💕</span>`;
 }
-upd();setInterval(upd,60000);
+upd();setInterval(upd,1000);
 
 /* SURPRISE */
 document.getElementById('surprise-btn').addEventListener('click',()=>{
@@ -703,6 +914,196 @@ document.getElementById('petal-btn').addEventListener('click',()=>{
 let ac=null,gn=null,mp=false;
 function initAudio(){if(ac)return;ac=new(window.AudioContext||window.webkitAudioContext)();gn=ac.createGain();gn.gain.value=0;gn.connect(ac.destination);[[185,.08],[220,.06],[277,.05],[370,.04],[440,.03]].forEach(([f,v])=>{const o=ac.createOscillator();o.type='sine';o.frequency.value=f;const g=ac.createGain();g.gain.value=v;const lfo=ac.createOscillator();lfo.frequency.value=.25+Math.random()*.2;const lg=ac.createGain();lg.gain.value=v*.25;lfo.connect(lg);lg.connect(g.gain);lfo.start();o.connect(g);g.connect(gn);o.start()})}
 document.getElementById('music-btn').addEventListener('click',()=>{initAudio();mp=!mp;gn.gain.cancelScheduledValues(ac.currentTime);gn.gain.setTargetAtTime(mp?.55:0,ac.currentTime,1.5);document.getElementById('music-btn').textContent=mp?'🔇':'🎵'});
+
+/* 3D CSS FLOWER ENGINE */
+const cssFlowerEngine = document.getElementById('css-flower-engine');
+const flowerTypes = ['🤍', '💛', '🌸', '🌹'];
+function createCSSFlower() {
+  const f = document.createElement('div');
+  f.className = 'css-flower';
+  f.textContent = flowerTypes[Math.floor(Math.random() * flowerTypes.length)];
+  f.style.left = Math.random() * 100 + 'vw';
+  f.style.fontSize = (Math.random() * 1.5 + 0.8) + 'rem';
+  f.style.animationDuration = (Math.random() * 8 + 6) + 's';
+  f.style.opacity = Math.random() * 0.5 + 0.5;
+  cssFlowerEngine.appendChild(f);
+  setTimeout(() => f.remove(), 15000);
+}
+for(let i=0; i<15; i++) setTimeout(createCSSFlower, Math.random()*5000);
+setInterval(createCSSFlower, 1000);
+
+/* AUDIO PLAYER LOGIC */
+function setupPlayer(uploadId, audioId, playBtnId, visId, titleId, isMain = false) {
+  const uploader = document.getElementById(uploadId);
+  const audio = document.getElementById(audioId);
+  const playBtn = document.getElementById(playBtnId);
+  const visBars = document.querySelectorAll(`#${visId} .bar`);
+  let isPlaying = false;
+
+  uploader.addEventListener('change', function(e) {
+    const file = e.target.files[0];
+    if(file) {
+      audio.src = URL.createObjectURL(file);
+      if(isMain) document.getElementById(titleId).textContent = file.name.replace(/\.[^/.]+$/, "");
+      play();
+    }
+  });
+
+  function play() {
+    audio.play();
+    isPlaying = true;
+    playBtn.textContent = '⏸';
+    if(isMain) document.getElementById('album-art').classList.add('playing');
+    animateVis();
+  }
+
+  function pause() {
+    audio.pause();
+    isPlaying = false;
+    playBtn.textContent = '▶';
+    if(isMain) document.getElementById('album-art').classList.remove('playing');
+  }
+
+  playBtn.addEventListener('click', () => {
+    if(!audio.src) return;
+    isPlaying ? pause() : play();
+  });
+
+  audio.addEventListener('ended', pause);
+
+  function animateVis() {
+    if(!isPlaying) {
+      visBars.forEach(b => b.style.height = '5px');
+      return;
+    }
+    visBars.forEach(b => {
+      b.style.height = Math.random() * (isMain ? 25 : 20) + 5 + 'px';
+    });
+    setTimeout(animateVis, 150);
+  }
+  return { audio };
+}
+
+const mainPlayer = setupPlayer('audio-upload', 'main-audio', 'play-btn', 'visualizer', 'song-title', true);
+setupPlayer('voice-upload', 'voice-audio', 'voice-play-btn', 'voice-vis', null, false);
+
+mainPlayer.audio.addEventListener('timeupdate', () => {
+  const curr = mainPlayer.audio.currentTime;
+  const dur = mainPlayer.audio.duration;
+  if(dur) {
+    document.getElementById('progress-fill').style.width = (curr / dur) * 100 + '%';
+    document.getElementById('curr-time').textContent = formatTime(curr);
+    document.getElementById('duration').textContent = formatTime(dur);
+  }
+});
+document.getElementById('progress-bar').addEventListener('click', (e) => {
+  if(!mainPlayer.audio.duration) return;
+  mainPlayer.audio.currentTime = (e.offsetX / e.target.clientWidth) * mainPlayer.audio.duration;
+});
+function formatTime(sec) {
+  let min = Math.floor(sec / 60);
+  let s = Math.floor(sec % 60);
+  if(s < 10) s = '0' + s;
+  return `${min}:${s}`;
+}
+
+/* LOVE LETTER */
+document.getElementById('envelope').addEventListener('click', function() {
+  this.classList.toggle('open');
+});
+
+/* PHOTO GALLERY (IndexedDB) */
+const dbName = "LoveGalleryDB_V3";
+let db;
+const galleryGrid = document.getElementById('masonry-grid');
+const imgModal = document.getElementById('img-modal');
+
+const request = indexedDB.open(dbName, 1);
+request.onupgradeneeded = (e) => {
+  db = e.target.result;
+  if (!db.objectStoreNames.contains('photos')) {
+    db.createObjectStore('photos', { autoIncrement: true });
+  }
+};
+request.onsuccess = (e) => {
+  db = e.target.result;
+  loadGallery();
+};
+
+function loadGallery() {
+  galleryGrid.innerHTML = '';
+  const tx = db.transaction('photos', 'readonly');
+  const store = tx.objectStore('photos');
+  store.openCursor().onsuccess = (e) => {
+    const cursor = e.target.result;
+    if (cursor) {
+      addPhotoToDOM(cursor.value, cursor.key);
+      cursor.continue();
+    }
+  };
+}
+
+function addPhotoToDOM(dataUrl, id) {
+  const div = document.createElement('div');
+  div.className = 'gallery-item';
+  const img = document.createElement('img');
+  img.src = dataUrl;
+  
+  const delBtn = document.createElement('button');
+  delBtn.className = 'delete-btn';
+  delBtn.innerHTML = '✖';
+  delBtn.onclick = (e) => {
+    e.stopPropagation();
+    deletePhoto(id);
+  };
+  
+  div.onclick = () => {
+    document.getElementById('full-img').src = dataUrl;
+    imgModal.classList.add('show');
+  };
+  
+  div.appendChild(img);
+  div.appendChild(delBtn);
+  galleryGrid.appendChild(div);
+}
+
+function deletePhoto(id) {
+  const tx = db.transaction('photos', 'readwrite');
+  tx.objectStore('photos').delete(id);
+  tx.oncomplete = () => loadGallery();
+}
+
+document.getElementById('gallery-upload').addEventListener('change', (e) => {
+  const files = e.target.files;
+  for(let file of files) {
+    const reader = new FileReader();
+    reader.onload = (ev) => {
+      const tx = db.transaction('photos', 'readwrite');
+      tx.objectStore('photos').put(ev.target.result);
+      tx.oncomplete = () => loadGallery();
+    };
+    reader.readAsDataURL(file);
+  }
+});
+
+document.getElementById('close-modal').onclick = () => {
+  imgModal.classList.remove('show');
+};
+
+/* BIRTHDAY SURPRISE (21st Feb) */
+const today = new Date();
+if (today.getMonth() === 1 && today.getDate() === 21) {
+  document.getElementById('birthday-modal').classList.add('show');
+  for(let i=0; i<100; i++) {
+    let c = document.createElement('div');
+    c.className = 'confetti';
+    c.style.left = Math.random() * 100 + 'vw';
+    c.style.backgroundColor = ['#ff6eb4', '#ffd700', '#fff', '#c2185b'][Math.floor(Math.random()*4)];
+    c.style.animationDuration = (Math.random() * 3 + 2) + 's';
+    c.style.animationDelay = Math.random() * 2 + 's';
+    document.getElementById('birthday-modal').appendChild(c);
+  }
+}
 </script>
 </body>
 </html>
