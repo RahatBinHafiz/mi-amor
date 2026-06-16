@@ -86,13 +86,21 @@ section{position:relative;z-index:10;min-height:100svh;display:flex;align-items:
 #anniversary{flex-direction:column;gap:2.5rem}
 .anniv-heading{font-family:'Playfair Display',serif;font-style:italic;font-size:clamp(1.5rem,6vw,3.5rem);text-align:center;background:linear-gradient(to right,var(--pink),var(--gold));-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text}
 .stats-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:1rem;width:100%;max-width:660px}
-.stat-box{text-align:center;padding:1.4rem .8rem}
-.stat-num{font-family:'Cormorant Garamond',serif;font-size:clamp(2rem,7vw,3.8rem);font-weight:300;background:linear-gradient(to bottom,#fff,var(--pink));-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;line-height:1;animation:hb 1.5s ease-in-out infinite}
-.stat-label{font-family:'Cinzel',serif;font-size:.58rem;letter-spacing:.22em;color:var(--gold);text-transform:uppercase;margin-top:.4rem}
+.stats-grid .stat-box{text-align:center;padding:1.4rem .8rem}
+.stats-grid .stat-num{font-family:'Cormorant Garamond',serif;font-size:clamp(2rem,7vw,3.8rem);font-weight:300;background:linear-gradient(to bottom,#fff,var(--pink));-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;line-height:1;animation:hb 1.5s ease-in-out infinite}
+.stats-grid .stat-label{font-family:'Cinzel',serif;font-size:.58rem;letter-spacing:.22em;color:var(--gold);text-transform:uppercase;margin-top:.4rem}
 @keyframes hb{0%,100%{transform:scale(1)}15%{transform:scale(1.06)}30%{transform:scale(1)}45%{transform:scale(1.03)}}
 .countdown-card{max-width:540px;width:100%;text-align:center}
 .countdown-title{font-family:'Dancing Script',cursive;font-size:clamp(1.1rem,4.5vw,1.9rem);color:var(--pink);text-shadow:0 0 15px var(--gp);margin-bottom:.8rem}
 #countdown-display{font-family:'Playfair Display',serif;font-size:clamp(.95rem,4vw,1.8rem);color:var(--gold);text-shadow:0 0 12px var(--gg);line-height:1.7}
+
+/* LETTER */
+#letter{flex-direction:column;align-items:center;gap:2rem}
+.letter-card{max-width:620px;width:100%}
+.letter-header{font-family:'Dancing Script',cursive;font-size:clamp(1.5rem,5.5vw,3rem);color:var(--pink);text-shadow:0 0 20px var(--gp);margin-bottom:1.2rem;text-align:center}
+.letter-body{font-size:clamp(.92rem,2.8vw,1.2rem);font-style:italic;line-height:1.9;color:rgba(255,255,255,.85);text-align:center}
+.letter-body p{margin-bottom:1rem}
+.letter-signature{font-family:'Dancing Script',cursive;font-size:1.5rem;color:var(--gold);text-align:right;margin-top:1rem;text-shadow:0 0 12px var(--gg)}
 
 /* REASONS */
 #reasons{flex-direction:column;gap:2.5rem}
@@ -180,10 +188,6 @@ section{position:relative;z-index:10;min-height:100svh;display:flex;align-items:
 .reveal{opacity:0;transform:translateY(45px);transition:opacity .9s ease,transform .9s ease}
 .reveal.visible{opacity:1;transform:translateY(0)}
 
-/* ==========================================================================
-   NEW UPGRADES & ENHANCEMENTS (Integrated into existing UI)
-   ========================================================================== */
-
 /* 3D FLOWER ENGINE */
 #css-flower-engine { position: fixed; inset: 0; pointer-events: none; z-index: 1; perspective: 1000px; overflow: hidden; }
 .css-flower { position: absolute; top: -10%; user-select: none; animation: cssFall linear infinite; filter: drop-shadow(0 0 10px rgba(255,100,150,0.5)); }
@@ -256,6 +260,12 @@ input[type="file"] { display: none; }
 #birthday-modal.show { display: flex; animation: fadeInUp 1s; }
 .bday-text { font-family: 'Dancing Script', cursive; font-size: clamp(3rem, 10vw, 6rem); color: var(--pink); text-shadow: 0 0 30px var(--gp), 0 0 60px var(--rose); margin-bottom: 20px; animation: hb 1.5s infinite; }
 .confetti { position: absolute; width: 10px; height: 10px; background: var(--pink); animation: cssFall linear infinite; }
+
+/* MONTHLY ANNIVERSARY MODAL */
+#monthly-anniv-modal { display: none; position: fixed; inset: 0; background: rgba(5,0,2,0.98); z-index: 200000; align-items: center; justify-content: center; flex-direction: column; text-align: center; backdrop-filter: blur(10px); }
+#monthly-anniv-modal.show { display: flex; animation: fadeInUp 1s; }
+.anniv-blast-text { font-family: 'Dancing Script', cursive; font-size: clamp(2.5rem, 8vw, 5rem); color: var(--pink); text-shadow: 0 0 30px var(--gp), 0 0 60px var(--rose); margin-bottom: 20px; animation: hb 1.5s infinite; line-height:1.2; padding: 0 20px;}
+.flower-particle { position: absolute; animation: cssFall linear infinite; user-select: none; pointer-events: none;}
 </style>
 </head>
 <body>
@@ -755,12 +765,139 @@ input[type="file"] { display: none; }
   </p>
 </section>
 
+<!-- BIRTHDAY MODAL -->
 <div id="birthday-modal">
   <div class="bday-text">Happy Birthday<br>My Love 🎂❤️</div>
   <div class="heart-final">🎉</div>
   <p style="margin-top:20px; color:var(--cream); font-size:1.2rem; font-style:italic;">May your day be as beautiful as your soul.</p>
   <button class="file-upload" onclick="document.getElementById('birthday-modal').classList.remove('show')" style="margin-top:30px; font-size:1.2rem; padding: 10px 30px;">Enter Our Universe ✨</button>
 </div>
+
+<!-- MONTHLY ANNIVERSARY MODAL -->
+<div id="monthly-anniv-modal">
+  <div class="anniv-blast-text">Happy Anniversary<br>my sweetheart suhi 💕</div>
+  <p style="margin-top:20px; color:var(--cream); font-size:1.2rem; font-style:italic;">Celebrating another beautiful month with you.</p>
+  <button class="file-upload" onclick="document.getElementById('monthly-anniv-modal').classList.remove('show')" style="margin-top:30px; font-size:1.2rem; padding: 10px 30px; position:relative; z-index:10;">Enter Our Universe ✨</button>
+</div>
+
+<!-- LIVE CLOUD BACKEND ENGINE LOADING -->
+<script type="module">
+import { initializeApp } from "https://www.gstatic.com/firebasejs/10.8.0/firebase-app.js";
+import { getDatabase, ref, push, onChildAdded, remove } from "https://www.gstatic.com/firebasejs/10.8.0/firebase-database.js";
+import { getStorage, ref as sRef, uploadBytes, getDownloadURL } from "https://www.gstatic.com/firebasejs/10.8.0/firebase-storage.js";
+
+const firebaseConfig = {
+  apiKey: "AIzaSyCu_bc2eYcjDOR88BBDD_G_SGeyjVFbzwY",
+  authDomain: "our-universe-8e0a6.firebaseapp.com",
+  databaseURL: "https://our-universe-8e0a6-default-rtdb.firebaseio.com",
+  projectId: "our-universe-8e0a6",
+  storageBucket: "our-universe-8e0a6.firebasestorage.app",
+  messagingSenderId: "1023395714088",
+  appId: "1:1023395714088:web:0807105a2a353b46a3511d"
+};
+
+const app = initializeApp(firebaseConfig);
+const db = getDatabase(app);
+const storage = getStorage(app);
+
+const galleryUpload = document.getElementById('gallery-upload');
+const masonryGrid = document.getElementById('masonry-grid');
+const voiceUpload = document.getElementById('voice-upload');
+const voiceAudio = document.getElementById('voice-audio');
+const voicePlayBtn = document.getElementById('voice-play-btn');
+const voiceVisBars = document.querySelectorAll('#voice-vis .bar');
+let voicePlaying = false;
+
+// 📸 SYNCED CLOUD PHOTO GALLERY
+galleryUpload.addEventListener('change', async (e) => {
+  const files = e.target.files;
+  for (let file of files) {
+    const storageRef = sRef(storage, 'gallery/' + Date.now() + '_' + file.name);
+    try {
+      const snapshot = await uploadBytes(storageRef, file);
+      const downloadURL = await getDownloadURL(snapshot.ref);
+      push(ref(db, 'photos'), { url: downloadURL });
+    } catch (err) { console.error("Upload failed: ", err); }
+  }
+});
+
+onChildAdded(ref(db, 'photos'), (snapshot) => {
+  const data = snapshot.val();
+  const id = snapshot.key;
+  addPhotoToDOM(data.url, id);
+});
+
+function addPhotoToDOM(dataUrl, id) {
+  const div = document.createElement('div');
+  div.className = 'gallery-item';
+  const img = document.createElement('img');
+  img.src = dataUrl;
+  
+  const delBtn = document.createElement('button');
+  delBtn.className = 'delete-btn';
+  delBtn.innerHTML = '✖';
+  delBtn.onclick = (e) => {
+    e.stopPropagation();
+    remove(ref(db, 'photos/' + id));
+    div.remove();
+  };
+  
+  div.onclick = () => {
+    document.getElementById('full-img').src = dataUrl;
+    document.getElementById('img-modal').classList.add('show');
+  };
+  
+  div.appendChild(img);
+  div.appendChild(delBtn);
+  masonryGrid.appendChild(div);
+}
+
+// 🎙️ SYNCED CLOUD VOICE MESSAGE ARCHIVE
+voiceUpload.addEventListener('change', async (e) => {
+  const file = e.target.files[0];
+  if (file) {
+    const storageRef = sRef(storage, 'voice/latest_voice_note');
+    try {
+      const snapshot = await uploadBytes(storageRef, file);
+      const downloadURL = await getDownloadURL(snapshot.ref);
+      push(ref(db, 'voice'), { url: downloadURL });
+    } catch (err) { console.error("Voice sync failed: ", err); }
+  }
+});
+
+onChildAdded(ref(db, 'voice'), (snapshot) => {
+  const data = snapshot.val();
+  voiceAudio.src = data.url;
+});
+
+voicePlayBtn.addEventListener('click', () => {
+  if (!voiceAudio.src) return;
+  if (voicePlaying) {
+    voiceAudio.pause();
+    voicePlaying = false;
+    voicePlayBtn.textContent = '▶';
+  } else {
+    voiceAudio.play();
+    voicePlaying = true;
+    voicePlayBtn.textContent = '⏸';
+    animateVoiceVis();
+  }
+});
+
+voiceAudio.addEventListener('ended', () => { 
+  voicePlaying = false; 
+  voicePlayBtn.textContent = '▶'; 
+});
+
+function animateVoiceVis() {
+  if (!voicePlaying) { 
+    voiceVisBars.forEach(b => b.style.height = '5px'); 
+    return; 
+  }
+  voiceVisBars.forEach(b => b.style.height = Math.random() * 20 + 5 + 'px');
+  setTimeout(animateVoiceVis, 150);
+}
+</script>
 
 <script>
 /* INTRO TYPING EFFECT */
@@ -831,7 +968,7 @@ const glows=[{x:.2,y:.15,c:'rgba(255,45,120,.05)'},{x:.8,y:.38,c:'rgba(155,93,22
 })(0);
 
 /* LOVE NAMES */
-const names=['আমার Suhi ❤️','mi amor','linda estrela ⭐','my breathing 💨','my loveeeee 💕','my universe 🌌','amar jaaan 💖','amar sonaa ✨','amar life 🌹','amar kolija 🫀','amar wifey 💍','amar food 😋🧛','amar suhana 🌸','sudhu amar 🔐'];
+const names=['mi amor','linda estrela ⭐','my breathing 💨','my loveeeee 💕','my universe 🌌','amar jaaan 💖','amar sonaa ✨','amar life 🌹','amar kolija 🫀','amar wifey 💍','amar food 😋🧛','amar suhana 🌸','sudhu amar 🔐'];
 let ni=0;const ne=document.getElementById('love-name');
 function cname(){ne.style.opacity='0';ne.style.transform='scale(.7) translateY(10px)';setTimeout(()=>{ni=(ni+1)%names.length;ne.textContent=names[ni];ne.style.opacity='1';ne.style.transform='scale(1) translateY(0)';sh(innerWidth/2,innerHeight*.4,6)},430)}
 setInterval(cname,4000);
@@ -933,73 +1070,64 @@ for(let i=0; i<15; i++) setTimeout(createCSSFlower, Math.random()*5000);
 setInterval(createCSSFlower, 1000);
 
 /* AUDIO PLAYER LOGIC */
-function setupPlayer(uploadId, audioId, playBtnId, visId, titleId, isMain = false) {
-  const uploader = document.getElementById(uploadId);
-  const audio = document.getElementById(audioId);
-  const playBtn = document.getElementById(playBtnId);
-  const visBars = document.querySelectorAll(`#${visId} .bar`);
-  let isPlaying = false;
+const mainAudio = document.getElementById('main-audio');
+const playBtn = document.getElementById('play-btn');
+const audioUpload = document.getElementById('audio-upload');
+const songTitle = document.getElementById('song-title');
+const albumArt = document.getElementById('album-art');
+const visBars = document.querySelectorAll('#visualizer .bar');
+const progressFill = document.getElementById('progress-fill');
+const progressBar = document.getElementById('progress-bar');
+const currTimeEl = document.getElementById('curr-time');
+const durationEl = document.getElementById('duration');
+let mainPlaying = false;
 
-  uploader.addEventListener('change', function(e) {
-    const file = e.target.files[0];
-    if(file) {
-      audio.src = URL.createObjectURL(file);
-      if(isMain) document.getElementById(titleId).textContent = file.name.replace(/\.[^/.]+$/, "");
-      play();
-    }
-  });
-
-  function play() {
-    audio.play();
-    isPlaying = true;
-    playBtn.textContent = '⏸';
-    if(isMain) document.getElementById('album-art').classList.add('playing');
-    animateVis();
+audioUpload.addEventListener('change', function(e) {
+  const file = e.target.files[0];
+  if(file) {
+    mainAudio.src = URL.createObjectURL(file);
+    songTitle.textContent = file.name.replace(/\.[^/.]+$/, "");
+    playMain();
   }
+});
 
-  function pause() {
-    audio.pause();
-    isPlaying = false;
-    playBtn.textContent = '▶';
-    if(isMain) document.getElementById('album-art').classList.remove('playing');
-  }
-
-  playBtn.addEventListener('click', () => {
-    if(!audio.src) return;
-    isPlaying ? pause() : play();
-  });
-
-  audio.addEventListener('ended', pause);
-
-  function animateVis() {
-    if(!isPlaying) {
-      visBars.forEach(b => b.style.height = '5px');
-      return;
-    }
-    visBars.forEach(b => {
-      b.style.height = Math.random() * (isMain ? 25 : 20) + 5 + 'px';
-    });
-    setTimeout(animateVis, 150);
-  }
-  return { audio };
+function playMain() {
+  mainAudio.play();
+  mainPlaying = true;
+  playBtn.textContent = '⏸';
+  albumArt.classList.add('playing');
+  animateMainVis();
 }
 
-const mainPlayer = setupPlayer('audio-upload', 'main-audio', 'play-btn', 'visualizer', 'song-title', true);
-setupPlayer('voice-upload', 'voice-audio', 'voice-play-btn', 'voice-vis', null, false);
+function pauseMain() {
+  mainAudio.pause();
+  mainPlaying = false;
+  playBtn.textContent = '▶';
+  albumArt.classList.remove('playing');
+}
 
-mainPlayer.audio.addEventListener('timeupdate', () => {
-  const curr = mainPlayer.audio.currentTime;
-  const dur = mainPlayer.audio.duration;
+playBtn.addEventListener('click', () => {
+  if(!mainAudio.src) return;
+  mainPlaying ? pauseMain() : playMain();
+});
+
+mainAudio.addEventListener('ended', pauseMain);
+
+mainAudio.addEventListener('timeupdate', () => {
+  const curr = mainAudio.currentTime;
+  const dur = mainAudio.duration;
   if(dur) {
-    document.getElementById('progress-fill').style.width = (curr / dur) * 100 + '%';
-    document.getElementById('curr-time').textContent = formatTime(curr);
-    document.getElementById('duration').textContent = formatTime(dur);
+    progressFill.style.width = (curr / dur) * 100 + '%';
+    currTimeEl.textContent = formatTime(curr);
+    durationEl.textContent = formatTime(dur);
   }
 });
-document.getElementById('progress-bar').addEventListener('click', (e) => {
-  if(!mainPlayer.audio.duration) return;
-  mainPlayer.audio.currentTime = (e.offsetX / e.target.clientWidth) * mainPlayer.audio.duration;
+
+progressBar.addEventListener('click', (e) => {
+  if(!mainAudio.duration) return;
+  mainAudio.currentTime = (e.offsetX / e.target.clientWidth) * mainAudio.duration;
 });
+
 function formatTime(sec) {
   let min = Math.floor(sec / 60);
   let s = Math.floor(sec % 60);
@@ -1007,87 +1135,20 @@ function formatTime(sec) {
   return `${min}:${s}`;
 }
 
-/* LOVE LETTER */
-document.getElementById('envelope').addEventListener('click', function() {
-  this.classList.toggle('open');
-});
-
-/* PHOTO GALLERY (IndexedDB) */
-const dbName = "LoveGalleryDB_V3";
-let db;
-const galleryGrid = document.getElementById('masonry-grid');
-const imgModal = document.getElementById('img-modal');
-
-const request = indexedDB.open(dbName, 1);
-request.onupgradeneeded = (e) => {
-  db = e.target.result;
-  if (!db.objectStoreNames.contains('photos')) {
-    db.createObjectStore('photos', { autoIncrement: true });
+function animateMainVis() {
+  if(!mainPlaying) {
+    visBars.forEach(b => b.style.height = '5px');
+    return;
   }
-};
-request.onsuccess = (e) => {
-  db = e.target.result;
-  loadGallery();
-};
-
-function loadGallery() {
-  galleryGrid.innerHTML = '';
-  const tx = db.transaction('photos', 'readonly');
-  const store = tx.objectStore('photos');
-  store.openCursor().onsuccess = (e) => {
-    const cursor = e.target.result;
-    if (cursor) {
-      addPhotoToDOM(cursor.value, cursor.key);
-      cursor.continue();
-    }
-  };
+  visBars.forEach(b => {
+    b.style.height = Math.random() * 25 + 5 + 'px';
+  });
+  setTimeout(animateMainVis, 150);
 }
 
-function addPhotoToDOM(dataUrl, id) {
-  const div = document.createElement('div');
-  div.className = 'gallery-item';
-  const img = document.createElement('img');
-  img.src = dataUrl;
-  
-  const delBtn = document.createElement('button');
-  delBtn.className = 'delete-btn';
-  delBtn.innerHTML = '✖';
-  delBtn.onclick = (e) => {
-    e.stopPropagation();
-    deletePhoto(id);
-  };
-  
-  div.onclick = () => {
-    document.getElementById('full-img').src = dataUrl;
-    imgModal.classList.add('show');
-  };
-  
-  div.appendChild(img);
-  div.appendChild(delBtn);
-  galleryGrid.appendChild(div);
-}
-
-function deletePhoto(id) {
-  const tx = db.transaction('photos', 'readwrite');
-  tx.objectStore('photos').delete(id);
-  tx.oncomplete = () => loadGallery();
-}
-
-document.getElementById('gallery-upload').addEventListener('change', (e) => {
-  const files = e.target.files;
-  for(let file of files) {
-    const reader = new FileReader();
-    reader.onload = (ev) => {
-      const tx = db.transaction('photos', 'readwrite');
-      tx.objectStore('photos').put(ev.target.result);
-      tx.oncomplete = () => loadGallery();
-    };
-    reader.readAsDataURL(file);
-  }
-});
-
+/* PHOTO GALLERY VIEW MODAL CLOSER */
 document.getElementById('close-modal').onclick = () => {
-  imgModal.classList.remove('show');
+  document.getElementById('img-modal').classList.remove('show');
 };
 
 /* BIRTHDAY SURPRISE (21st Feb) */
@@ -1102,6 +1163,22 @@ if (today.getMonth() === 1 && today.getDate() === 21) {
     c.style.animationDuration = (Math.random() * 3 + 2) + 's';
     c.style.animationDelay = Math.random() * 2 + 's';
     document.getElementById('birthday-modal').appendChild(c);
+  }
+}
+
+/* MONTHLY ANNIVERSARY SURPRISE (17th of every month) */
+if (today.getDate() === 17) {
+  document.getElementById('monthly-anniv-modal').classList.add('show');
+  for(let i=0; i<120; i++) {
+    let f = document.createElement('div');
+    f.className = 'flower-particle';
+    f.textContent = ['🌹', '🌸', '✨', '💖', '🤍', '💛'][Math.floor(Math.random()*6)];
+    f.style.left = Math.random() * 100 + 'vw';
+    f.style.top = -20 - (Math.random() * 100) + 'vh';
+    f.style.fontSize = (Math.random() * 1.5 + 1) + 'rem';
+    f.style.animationDuration = (Math.random() * 4 + 3) + 's';
+    f.style.animationDelay = Math.random() * 2 + 's';
+    document.getElementById('monthly-anniv-modal').appendChild(f);
   }
 }
 </script>
